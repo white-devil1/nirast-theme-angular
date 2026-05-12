@@ -1,0 +1,27 @@
+{
+  "name": "@lumossparrow/nirast-theme-angular",
+  "version": "2.0.0",
+  "description": "Angular ThemeService for the Nirast design system — 6 color themes × light/dark + all design tokens",
+  "license": "MIT",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./css/tokens":                   "./css/tokens.css",
+    "./css/base":                     "./css/base.css",
+    "./css/dark-mode":                "./css/dark-mode.css",
+    "./css/utilities":                "./css/utilities.css",
+    "./css/themes/forest-green":      "./css/themes/forest-green.css",
+    "./css/themes/rose-gold":         "./css/themes/rose-gold.css",
+    "./css/themes/deep-plum":         "./css/themes/deep-plum.css",
+    "./css/themes/volcanic-red":      "./css/themes/volcanic-red.css",
+    "./css/themes/arctic-blue":       "./css/themes/arctic-blue.css",
+    "./css/themes/aurora":            "./css/themes/aurora.css"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=17.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  }
+}

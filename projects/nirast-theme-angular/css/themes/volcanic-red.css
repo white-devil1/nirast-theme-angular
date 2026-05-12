@@ -1,0 +1,155 @@
+/* =====================================================================
+   @nirast/theme — themes/volcanic-red.css
+   Volcanic Red — Intense · Powerful · Bold
+   data-color-theme="volcanic-red"
+   ===================================================================== */
+
+/* ── Volcanic Red — light mode ───────────────────────────────────── */
+[data-color-theme='volcanic-red'] {
+  /* ── Brand / Accent ──────────────────────────────────────────────── */
+  --accent:        #B91C1C;
+  --accent-hover:  #991B1B;
+  --accent-active: #7F1D1D;
+  --accent-soft:   #FFF3F3;
+  --accent-glow:   rgba(185, 28, 28, 0.18);
+
+  /* ── Login / Auth Panel variables ────────────────────────────────── */
+  --gradient-cta:      linear-gradient(90deg, #EF4444, #B91C1C);
+  --gradient-panel:    linear-gradient(145deg, #7F1D1D, #991B1B, #B91C1C);
+  --panel-bg:          linear-gradient(145deg, #7F1D1D, #991B1B, #B91C1C);
+  --panel-text:        #FFF1F2;
+  --panel-text-sub:    rgba(254, 202, 202, 0.65);
+  --panel-stat:        #FECACA;
+  --panel-stat-lbl:    rgba(254, 202, 202, 0.55);
+  --panel-card-bg:     rgba(255, 255, 255, 0.10);
+  --panel-card-border: rgba(255, 255, 255, 0.14);
+  --panel-icon:        #FECACA;
+  --orb-1: radial-gradient(circle, rgba(239, 68, 68, 0.12) 0%, transparent 70%);
+  --orb-2: radial-gradient(circle, rgba(185, 28, 28, 0.07) 0%, transparent 70%);
+  --shadow-cta:    0 4px 16px rgba(185, 28, 28, 0.30);
+  --shadow-input:  0 1px 4px rgba(239, 68, 68, 0.08);
+  --checkbox-bg:   linear-gradient(135deg, #EF4444, #B91C1C);
+  --checkbox-text: #B91C1C;
+
+  /* ── Surfaces ────────────────────────────────────────────────────── */
+  --bg-canvas:      #FFF8F8;
+  --bg-surface:     #ffffff;
+  --bg-input:       #ffffff;
+  --bg-input-focus: #ffffff;
+  --sidebar-active-bg: rgba(185, 28, 28, 0.10);
+  --sidebar-hover-bg:  rgba(185, 28, 28, 0.04);
+
+  /* ── Text ────────────────────────────────────────────────────────── */
+  --text-placeholder: #C48080;
+
+  /* ── Borders ─────────────────────────────────────────────────────── */
+  --border-default: #FECACA;
+  --border-strong:  #FCA5A5;
+
+  /* ── Auth card tokens ────────────────────────────────────────────── */
+  --auth-body-bg:       #f2e8e8;
+  --auth-form-bg:       linear-gradient(155deg, #FFF8F8, #FFF3F3);
+  --auth-heading:       #1A0000;
+  --auth-sub:           #EF4444;
+  --auth-logo:          #7F1D1D;
+  --auth-label:         #B91C1C;
+  --auth-input-bg:      #fff;
+  --auth-input-border:  #FECACA;
+  --auth-input-color:   #1A0000;
+  --auth-focus-ring:    rgba(239, 68, 68, 0.18);
+  --auth-divider:       rgba(196, 128, 128, 0.5);
+  --auth-footer:        rgba(196, 128, 128, 0.8);
+  --auth-footer-link:   #EF4444;
+  --auth-back:          #EF4444;
+  --auth-sso-border:    #FECACA;
+  --auth-sso-color:     #B91C1C;
+  --auth-otp-bg:        #fff;
+  --auth-otp-border:    #FECACA;
+  --auth-otp-color:     #1A0000;
+  --auth-otp-filled:    #B91C1C;
+  --auth-timer:         rgba(196, 128, 128, 0.8);
+  --auth-timer-accent:  #B91C1C;
+  --auth-resend:        #EF4444;
+  --auth-gem:           linear-gradient(135deg, #EF4444, #B91C1C);
+  --auth-pw-track:      rgba(239, 68, 68, 0.12);
+  --auth-rd-bg:         rgba(239, 68, 68, 0.10);
+  --auth-rd-border:     #FECACA;
+  --auth-rd-color:      #B91C1C;
+  --auth-rd-count:      #B91C1C;
+  --auth-succ-icon:     linear-gradient(135deg, #EF4444, #B91C1C);
+  --auth-succ-heading:  #1A0000;
+  --auth-succ-sub:      rgba(196, 128, 128, 0.85);
+  --auth-feat-bg:       rgba(239, 68, 68, 0.05);
+  --auth-feat-border:   rgba(239, 68, 68, 0.15);
+
+  /* ── Legacy aliases ──────────────────────────────────────────────── */
+  --color-primary:       var(--accent);
+  --color-primary-hover: var(--accent-hover);
+  --color-primary-light: var(--accent-soft);
+  --color-accent:        var(--accent);
+  --surface-1:           var(--bg-canvas);
+}
+
+/* ── Volcanic Red — dark mode ────────────────────────────────────── */
+[data-color-theme='volcanic-red'][data-mode='dark'] {
+  --bg-canvas:       #0F0000;
+  --bg-surface:      #200808;
+  --bg-input:        rgba(239, 68, 68, 0.06);
+  --bg-input-focus:  rgba(239, 68, 68, 0.10);
+  --sidebar-bg:      #0A0000;
+  --sidebar-active-bg: rgba(185, 28, 28, 0.12);
+  --accent-soft:     rgba(185, 28, 28, 0.15);
+  --accent-glow:     rgba(185, 28, 28, 0.22);
+
+  --border-default:  rgba(239, 68, 68, 0.20);
+  --border-strong:   rgba(239, 68, 68, 0.32);
+
+  --panel-bg:          linear-gradient(150deg, #080000, #140505, #200808);
+  --gradient-panel:    linear-gradient(150deg, #080000, #140505, #200808);
+  --gradient-cta:      linear-gradient(90deg, #EF4444, #B91C1C, #7F1D1D);
+  --panel-text-sub:    rgba(252, 165, 165, 0.40);
+  --panel-stat:        #FCA5A5;
+  --panel-stat-lbl:    rgba(252, 165, 165, 0.35);
+  --panel-card-bg:     rgba(239, 68, 68, 0.07);
+  --panel-card-border: rgba(239, 68, 68, 0.16);
+  --panel-icon:        #FCA5A5;
+  --shadow-cta:        none;
+  --shadow-input:      none;
+  --checkbox-text:     #FCA5A5;
+
+  /* ── Auth card tokens (dark) ─────────────────────────────────────── */
+  --auth-body-bg:       #0A0000;
+  --auth-form-bg:       linear-gradient(155deg, #0F0000, #200808);
+  --auth-heading:       #FFF1F2;
+  --auth-sub:           #EF4444;
+  --auth-logo:          #FCA5A5;
+  --auth-label:         #FCA5A5;
+  --auth-input-bg:      rgba(239, 68, 68, 0.07);
+  --auth-input-border:  rgba(239, 68, 68, 0.25);
+  --auth-input-color:   #FFF1F2;
+  --auth-focus-ring:    rgba(239, 68, 68, 0.18);
+  --auth-divider:       rgba(252, 165, 165, 0.3);
+  --auth-footer:        rgba(252, 165, 165, 0.55);
+  --auth-footer-link:   #FCA5A5;
+  --auth-back:          #FCA5A5;
+  --auth-sso-border:    rgba(239, 68, 68, 0.28);
+  --auth-sso-color:     #FCA5A5;
+  --auth-otp-bg:        rgba(239, 68, 68, 0.08);
+  --auth-otp-border:    rgba(239, 68, 68, 0.28);
+  --auth-otp-color:     #FFF1F2;
+  --auth-otp-filled:    #EF4444;
+  --auth-timer:         rgba(252, 165, 165, 0.55);
+  --auth-timer-accent:  #FCA5A5;
+  --auth-resend:        #FCA5A5;
+  --auth-gem:           linear-gradient(135deg, #EF4444, #B91C1C);
+  --auth-pw-track:      rgba(239, 68, 68, 0.16);
+  --auth-rd-bg:         rgba(239, 68, 68, 0.12);
+  --auth-rd-border:     rgba(239, 68, 68, 0.32);
+  --auth-rd-color:      #FCA5A5;
+  --auth-rd-count:      #EF4444;
+  --auth-succ-icon:     linear-gradient(135deg, #EF4444, #B91C1C);
+  --auth-succ-heading:  #FFF1F2;
+  --auth-succ-sub:      rgba(252, 165, 165, 0.7);
+  --auth-feat-bg:       rgba(239, 68, 68, 0.07);
+  --auth-feat-border:   rgba(239, 68, 68, 0.2);
+}
