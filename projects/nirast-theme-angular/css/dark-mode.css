@@ -26,6 +26,8 @@
   --text-strong:  #f9fafb;
   --text-default: #d1d5db;
   --text-muted:   #6b7280;
+  --text-chrome:       #f9fafb;
+  --text-chrome-muted: rgba(255, 255, 255, 0.55);
 
   /* ── Borders ─────────────────────────────────────────────────────── */
   --border-default: rgba(255, 255, 255, .09);

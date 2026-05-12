@@ -33,12 +33,12 @@
   --checkbox-text: #15803d;
 
   /* ── Surfaces ────────────────────────────────────────────────────── */
-  --bg-chrome:      #0f1419;
+  --bg-chrome:      #f0fdf4;
   --bg-canvas:      color-mix(in srgb, #15803d 6%, white);
   --bg-surface:     #ffffff;
   --bg-input:       #ffffff;
   --bg-input-focus: #ffffff;
-  --bg-chrome-elev: #182030;
+  --bg-chrome-elev: #ffffff;
 
   /* ── Sidebar ─────────────────────────────────────────────────────── */
   --sidebar-bg:          #ffffff;
@@ -49,25 +49,25 @@
   --sidebar-hover-bg:    rgba(0, 0, 0, 0.035);
 
   /* ── Shell chrome ────────────────────────────────────────────────── */
-  --header-bg:     #0f1419;
-  --header-text:   #ffffff;
-  --header-border: rgba(255, 255, 255, 0.07);
-  --footer-bg:     #0f1419;
-  --footer-text:   rgba(255, 255, 255, 0.45);
+  --header-bg:     var(--bg-chrome);
+  --header-text:   var(--text-chrome);
+  --header-border: var(--border-chrome);
+  --footer-bg:     var(--bg-chrome);
+  --footer-text:   var(--text-chrome-muted);
 
   /* ── Text ────────────────────────────────────────────────────────── */
   --text-strong:       #0f1419;
   --text-default:      #374151;
   --text-muted:        #6b7280;
   --text-on-accent:    #ffffff;
-  --text-chrome:       #ffffff;
-  --text-chrome-muted: #9ca3af;
+  --text-chrome:       #0f1419;
+  --text-chrome-muted: #4b5563;
   --text-placeholder:  #9ca3af;
 
   /* ── Borders ─────────────────────────────────────────────────────── */
   --border-default: #e2e6eb;
   --border-strong:  #cbd2d9;
-  --border-chrome:  rgba(255, 255, 255, 0.07);
+  --border-chrome:  rgba(21, 128, 61, 0.12);
 
   /* ── Auth card tokens ────────────────────────────────────────────── */
   --auth-body-bg:       #e0f5ec;
@@ -129,6 +129,12 @@
   --sidebar-active-bg: rgba(21, 128, 61, 0.12);
   --accent-soft:     rgba(21, 128, 61, 0.15);
   --accent-glow:     rgba(21, 128, 61, 0.22);
+
+  --bg-chrome:         #071510;
+  --bg-chrome-elev:    #0d1f18;
+  --text-chrome:       #f9fafb;
+  --text-chrome-muted: rgba(255, 255, 255, 0.55);
+  --border-chrome:     rgba(255, 255, 255, 0.07);
 
   --panel-bg:          linear-gradient(150deg, #052e16, #0a3d1f, #0f4d28);
   --gradient-panel:    linear-gradient(150deg, #052e16, #0a3d1f, #0f4d28);

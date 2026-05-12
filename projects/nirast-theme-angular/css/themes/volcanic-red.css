@@ -32,6 +32,11 @@
   --checkbox-text: #B91C1C;
 
   /* ── Surfaces ────────────────────────────────────────────────────── */
+  --bg-chrome:         #fef2f2;
+  --bg-chrome-elev:    #ffffff;
+  --text-chrome:       #1A0000;
+  --text-chrome-muted: #6b4040;
+  --border-chrome:     rgba(185, 28, 28, 0.12);
   --bg-canvas:      #FFF8F8;
   --bg-surface:     #ffffff;
   --bg-input:       #ffffff;
@@ -100,6 +105,12 @@
   --sidebar-active-bg: rgba(185, 28, 28, 0.12);
   --accent-soft:     rgba(185, 28, 28, 0.15);
   --accent-glow:     rgba(185, 28, 28, 0.22);
+
+  --bg-chrome:         #0A0000;
+  --bg-chrome-elev:    #0F0000;
+  --text-chrome:       #f9fafb;
+  --text-chrome-muted: rgba(255, 255, 255, 0.55);
+  --border-chrome:     rgba(255, 255, 255, 0.07);
 
   --border-default:  rgba(239, 68, 68, 0.20);
   --border-strong:   rgba(239, 68, 68, 0.32);
