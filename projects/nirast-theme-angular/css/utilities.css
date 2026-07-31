@@ -334,7 +334,7 @@ body {
 .text-strong { font-weight: 600; color: var(--text-strong); }
 .text-mono   { font-family: var(--font-mono); font-size: 13px; }
 .text-muted  { color: var(--text-muted); }
-.th-sort-wrap { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+.th-sort-wrap { display: inline-flex; align-items: center; gap: 4px; cursor: pointer;  -webkit-user-select:none; user-select: none;}
 .th-sort-wrap:hover { color: var(--text-strong); }
 
 /* ── Table Footer / Pagination ─────────────────────────────────────── */
@@ -484,4 +484,67 @@ phantom-ui { display: block; --shimmer-color: var(--accent-glow); }
   .data-table th, .data-table td { padding: 10px 12px; font-size: 13px; }
   .table-footer { padding: 10px 14px; }
   .page-title   { font-size: 22px; }
+}
+
+
+/* ===========================================================================
+   Reusable Action Menu (ReusableActionMenuComponent) — .dt-dd look.
+   GLOBAL: the mat-menu renders in a CDK overlay outside component scope, so it
+   must live in the shared theme so it applies whether an MFE runs standalone
+   OR embedded in the shell (the overlay is styled by whichever app hosts it).
+=========================================================================== */
+.custom-glass-menu.mat-mdc-menu-panel {
+  min-width: 182px !important;
+  max-width: 260px !important;
+  background: var(--bg-surface, #fff) !important;
+  border: 1px solid var(--border-default, #e5e7eb) !important;
+  border-radius: 10px !important;
+  padding: 0 !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.18) !important;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  overflow: hidden !important;
+  animation: customMenuFadeIn .14s ease;
+}
+.custom-glass-menu .mat-mdc-menu-content { padding: 5px 0 !important; display: flex; flex-direction: column; }
+.mat-mdc-menu-panel.custom-glass-menu .mat-mdc-menu-item {
+  min-height: 36px !important; height: 36px !important;
+  padding: 8px 14px !important; display: flex !important; align-items: center !important; gap: 9px !important;
+  color: var(--text-default, #374151) !important;
+  font: 400 .8rem var(--font-sans, sans-serif) !important;
+  letter-spacing: normal !important; line-height: 1.2 !important; white-space: nowrap;
+  transition: background .1s, color .1s;
+}
+.mat-mdc-menu-panel.custom-glass-menu .mat-mdc-menu-item .mat-mdc-menu-item-text,
+.mat-mdc-menu-panel.custom-glass-menu .mat-mdc-menu-item .mdc-list-item__primary-text {
+  display: inline-flex; align-items: center; gap: 9px; font: inherit !important; color: inherit !important;
+}
+.custom-glass-menu .mat-mdc-menu-item svg,
+.custom-glass-menu .mat-mdc-menu-item .mat-icon { flex-shrink: 0; width: 14px; height: 14px; color: inherit; }
+.mat-mdc-menu-panel.custom-glass-menu .mat-mdc-menu-item:hover,
+.mat-mdc-menu-panel.custom-glass-menu .mat-mdc-menu-item:focus-visible {
+  background: var(--accent-soft, #f8fafc) !important; color: var(--accent, #2563eb) !important;
+}
+.mat-mdc-menu-panel.custom-glass-menu .mat-mdc-menu-item .mat-mdc-persistent-ripple::before,
+.mat-mdc-menu-panel.custom-glass-menu .mat-mdc-menu-item::before { opacity: 0 !important; background: transparent !important; }
+.mat-mdc-menu-panel.custom-glass-menu .mat-mdc-menu-item[disabled],
+.mat-mdc-menu-panel.custom-glass-menu .mat-mdc-menu-item.mat-mdc-menu-item-disabled {
+  opacity: .45 !important; cursor: not-allowed !important; pointer-events: none;
+}
+.mat-mdc-menu-panel.custom-glass-menu .mat-mdc-menu-item[disabled]:hover {
+  background: transparent !important; color: var(--text-default, #374151) !important;
+}
+.custom-glass-menu .danger-item.mat-mdc-menu-item { color: var(--color-danger, #ef4444) !important; }
+.custom-glass-menu .danger-item.mat-mdc-menu-item:hover,
+.custom-glass-menu .danger-item.mat-mdc-menu-item:focus-visible {
+  background: rgba(239,68,68,.08) !important; color: var(--color-danger, #ef4444) !important;
+}
+.custom-glass-menu mat-divider,
+.custom-glass-menu .menu-divider { height: 1px !important; background: var(--border-default, #e5e7eb) !important; margin: 4px 0 !important; border: 0 !important; }
+.custom-glass-menu .mat-mdc-menu-item .mat-ripple,
+.custom-glass-menu .mat-mdc-menu-item .mat-mdc-menu-ripple { display: none !important; }
+.custom-glass-menu .mat-mdc-menu-item .mat-mdc-focus-indicator::before { display: none !important; }
+@keyframes customMenuFadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(-5px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
 }

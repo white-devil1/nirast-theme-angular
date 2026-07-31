@@ -1,6 +1,6 @@
 {
   "name": "@lumossparrow/nirast-theme-angular",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "Angular ThemeService for the Nirast design system — 7 color themes × light/dark + all design tokens",
   "license": "MIT",
   "sideEffects": [
