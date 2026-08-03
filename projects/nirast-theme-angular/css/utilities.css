@@ -548,3 +548,141 @@ phantom-ui { display: block; --shimmer-color: var(--accent-glow); }
   from { opacity: 0; transform: scale(0.95) translateY(-5px); }
   to   { opacity: 1; transform: scale(1) translateY(0); }
 }
+
+/* ===========================================================================
+   Custom Snackbar / Toast (cs-toast + ToastService).
+   GLOBAL: MatSnackBar renders the ToastComponent in a body-level CDK overlay,
+   so all styling must live here (applies standalone AND in the shell).
+   Exact port of the approved toast redesign. Light/dark via [data-mode='dark'].
+=========================================================================== */
+
+/* Strip Material's default snackbar surface so ONLY our card shows. */
+.custom-snackbar.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: transparent;
+  --mdc-snackbar-supporting-text-color: inherit;
+  margin: 12px !important;
+  padding: 0 !important;
+  width: 380px !important;
+  max-width: 92vw !important;
+  box-shadow: none !important;
+  pointer-events: auto;
+}
+.custom-snackbar .mdc-snackbar__surface {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  min-width: unset !important;
+  width: 100%;
+}
+.custom-snackbar .mat-mdc-snack-bar-label,
+.custom-snackbar .mdc-snackbar__label { padding: 0 !important; }
+
+/* Per-type accent (light) */
+.cs-toast-item[data-type="success"] { --toast-accent: #16A34A; --toast-accent-soft: rgba(22,163,74,.13); }
+.cs-toast-item[data-type="info"]    { --toast-accent: #2563EB; --toast-accent-soft: rgba(37,99,235,.13); }
+.cs-toast-item[data-type="warning"] { --toast-accent: #D97706; --toast-accent-soft: rgba(217,119,6,.13); }
+.cs-toast-item[data-type="error"]   { --toast-accent: #DC2626; --toast-accent-soft: rgba(220,38,38,.13); }
+/* Per-type accent (dark) */
+[data-mode='dark'] .cs-toast-item[data-type="success"] { --toast-accent: #34D399; --toast-accent-soft: rgba(52,211,153,.16); }
+[data-mode='dark'] .cs-toast-item[data-type="info"]    { --toast-accent: #60A5FA; --toast-accent-soft: rgba(96,165,250,.16); }
+[data-mode='dark'] .cs-toast-item[data-type="warning"] { --toast-accent: #FBBF24; --toast-accent-soft: rgba(251,191,36,.16); }
+[data-mode='dark'] .cs-toast-item[data-type="error"]   { --toast-accent: #F87171; --toast-accent-soft: rgba(248,113,113,.16); }
+
+/* Wrapper: drives the exit (height collapse + slide + fade). */
+.cs-toast-item {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows .38s ease, opacity .28s ease, transform .28s ease;
+}
+.cs-toast-item.is-dismissed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateX(18px) scale(.97);
+}
+.cs-toast-collapse { overflow: hidden; min-height: 0; }
+
+/* Card. Center-aligned so the icon lines up with the text for BOTH single-line
+   and two-line toasts (the app often sends title only). */
+.cs-toast-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border-radius: 14px;
+  padding: 15px 15px 19px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16,24,40,.07);
+  box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 26px -8px rgba(16,24,40,.14);
+  transition: box-shadow .25s ease, transform .25s ease,
+              background-color .3s ease, border-color .3s ease;
+}
+.cs-toast-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(16,24,40,.06), 0 16px 36px -10px rgba(16,24,40,.22);
+}
+[data-mode='dark'] .cs-toast-card {
+  background: #161B26;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -8px rgba(0,0,0,.5);
+}
+[data-mode='dark'] .cs-toast-card:hover {
+  box-shadow: 0 2px 4px rgba(0,0,0,.35), 0 18px 40px -10px rgba(0,0,0,.6);
+}
+
+/* Icon */
+.cs-toast-icon {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--toast-accent-soft); color: var(--toast-accent);
+  display: flex; align-items: center; justify-content: center;
+  transition: background-color .3s ease;
+}
+.cs-toast-icon svg { width: 17px; height: 17px; }
+
+/* Body */
+.cs-toast-body { flex: 1 1 auto; min-width: 0; }
+.cs-toast-title { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: #101828; }
+.cs-toast-desc  { margin: 2px 0 0; font-size: 12.5px; line-height: 1.42; color: #667085; }
+[data-mode='dark'] .cs-toast-title { color: #F3F4F6; }
+[data-mode='dark'] .cs-toast-desc  { color: #9AA4B2; }
+
+/* Close — pinned top-right regardless of card alignment. */
+.cs-toast-close {
+  flex: 0 0 auto; width: 26px; height: 26px;
+  align-self: flex-start;
+  border: none; background: transparent; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #98A2B3;
+  transition: background-color .15s ease, color .15s ease;
+}
+.cs-toast-close svg { width: 13px; height: 13px; }
+.cs-toast-close:hover { background: rgba(16,24,40,.055); color: #344054; }
+[data-mode='dark'] .cs-toast-close { color: #6B7280; }
+[data-mode='dark'] .cs-toast-close:hover { background: rgba(255,255,255,.08); color: #E5E7EB; }
+
+/* Progress track + fill (countdown) */
+.cs-toast-track {
+  position: absolute; left: 15px; right: 15px; bottom: 8px;
+  height: 3px; border-radius: 999px; overflow: hidden;
+  background: rgba(16,24,40,.08);
+  transition: background-color .3s ease;
+}
+[data-mode='dark'] .cs-toast-track { background: rgba(255,255,255,.1); }
+.cs-toast-fill {
+  height: 100%; width: 100%; border-radius: 999px;
+  background: var(--toast-accent);
+  transform-origin: left;
+  animation-name: cs-toast-countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+/* Hover pauses the countdown -> dismissal (driven by the fill's animationend)
+   is deferred, so the toast stays while hovered. */
+.cs-toast-card:hover .cs-toast-fill { animation-play-state: paused; }
+@keyframes cs-toast-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-toast-fill { animation: none; }
+  .cs-toast-item, .cs-toast-card, .cs-toast-close, .cs-toast-icon, .cs-toast-track { transition: none; }
+}
