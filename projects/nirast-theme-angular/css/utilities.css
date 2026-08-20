@@ -681,8 +681,289 @@ phantom-ui { display: block; --shimmer-color: var(--accent-glow); }
    is deferred, so the toast stays while hovered. */
 .cs-toast-card:hover .cs-toast-fill { animation-play-state: paused; }
 @keyframes cs-toast-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+/* Action buttons (sticky / action toasts) */
+.cs-toast-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.cs-toast-action {
+  border: 1px solid var(--toast-accent); background: transparent; color: var(--toast-accent);
+  font: 600 12.5px/1 var(--font-sans, inherit); padding: 7px 12px; border-radius: 8px;
+  cursor: pointer; transition: background-color .15s ease, color .15s ease;
+}
+.cs-toast-action:hover { background: var(--toast-accent-soft); }
 
 @media (prefers-reduced-motion: reduce) {
   .cs-toast-fill { animation: none; }
   .cs-toast-item, .cs-toast-card, .cs-toast-close, .cs-toast-icon, .cs-toast-track { transition: none; }
+}
+
+
+/* =====================================================================
+   ANGULAR MATERIAL — select / form-field, restyled onto the theme tokens.
+
+   Lives here, alongside the mat-menu and snackbar overrides above, because
+   every one of these controls renders through the CDK overlay: the panel is
+   attached at the END of <body>, outside the view encapsulation of whatever
+   component opened it. A rule written in a component stylesheet can never
+   match .mat-mdc-select-panel — which is why overriding Material "from inside
+   the component" appears to do nothing.
+
+   Shipped from utilities.css (already pulled in by tokens.css) rather than a
+   separate file, so the three MFEs get it from the single @import they each
+   already have and cannot drift apart.
+
+   Colours come only from theme tokens, so all seven colour themes and dark
+   mode follow with no extra rules.
+
+   Specificity matches MDC's own selector depth rather than leaning on
+   !important; where !important does appear, MDC sets that property inline or
+   recomputes it via a custom property on every change-detection pass.
+   ===================================================================== */
+
+/* ── Form field: outline appearance ─────────────────────────────────── */
+
+.mat-mdc-form-field {
+  font-family: var(--font-body, var(--font-sans, inherit));
+  width: 100%;
+}
+
+/* MDC draws the outline as three separate boxes (leading / notch / trailing)
+   so the floating label can sit in the gap. All three must be restyled or the
+   border changes colour in pieces. */
+.mat-mdc-form-field .mdc-notched-outline__leading,
+.mat-mdc-form-field .mdc-notched-outline__notch,
+.mat-mdc-form-field .mdc-notched-outline__trailing {
+  border-color: var(--border-default);
+  border-width: 1px;
+  transition: border-color 0.15s ease;
+}
+
+.mat-mdc-form-field:hover .mdc-notched-outline__leading,
+.mat-mdc-form-field:hover .mdc-notched-outline__notch,
+.mat-mdc-form-field:hover .mdc-notched-outline__trailing {
+  border-color: var(--border-strong, var(--accent-soft));
+}
+
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+
+.mat-mdc-form-field.mat-form-field-invalid .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-form-field-invalid .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-form-field-invalid .mdc-notched-outline__trailing {
+  border-color: var(--color-danger);
+}
+
+.mat-mdc-form-field .mdc-notched-outline__leading {
+  border-radius: var(--radius-md, 8px) 0 0 var(--radius-md, 8px);
+}
+.mat-mdc-form-field .mdc-notched-outline__trailing {
+  border-radius: 0 var(--radius-md, 8px) var(--radius-md, 8px) 0;
+}
+
+.mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  background: var(--bg-input, var(--bg-surface));
+  border-radius: var(--radius-md, 8px);
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  background: var(--bg-input-focus, var(--bg-input, var(--bg-surface)));
+}
+
+/* Label + hint + error */
+.mat-mdc-form-field .mdc-floating-label,
+.mat-mdc-form-field .mat-mdc-floating-label {
+  color: var(--text-muted);
+  font-size: var(--text-sm, 0.875rem);
+}
+.mat-mdc-form-field.mat-focused .mdc-floating-label {
+  color: var(--accent);
+}
+.mat-mdc-form-field.mat-form-field-invalid .mdc-floating-label {
+  color: var(--color-danger);
+}
+
+.mat-mdc-form-field-hint  { color: var(--text-muted);   font-size: var(--text-xs, 0.75rem); }
+.mat-mdc-form-field-error { color: var(--color-danger); font-size: var(--text-xs, 0.75rem); }
+
+/* Disabled */
+.mat-mdc-form-field.mat-form-field-disabled .mat-mdc-text-field-wrapper { opacity: 0.6; }
+.mat-mdc-form-field.mat-form-field-disabled .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-form-field-disabled .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-form-field-disabled .mdc-notched-outline__trailing {
+  border-style: dashed;
+}
+
+/* ── Select trigger ─────────────────────────────────────────────────── */
+
+.mat-mdc-select {
+  font-family: var(--font-body, var(--font-sans, inherit));
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--text-strong);
+}
+
+.mat-mdc-select-value,
+.mat-mdc-select-value-text {
+  color: var(--text-strong);
+}
+
+.mat-mdc-select-placeholder {
+  color: var(--text-placeholder, var(--text-muted));
+}
+
+.mat-mdc-select-arrow {
+  color: var(--text-muted);
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+.mat-mdc-select-panel-above .mat-mdc-select-arrow,
+.mat-mdc-select[aria-expanded='true'] .mat-mdc-select-arrow {
+  transform: rotate(180deg);
+}
+.mat-focused .mat-mdc-select-arrow {
+  color: var(--accent);
+}
+
+.mat-mdc-select-disabled .mat-mdc-select-value,
+.mat-mdc-select-disabled .mat-mdc-select-value-text {
+  color: var(--text-muted);
+}
+
+/* ── The overlay panel ──────────────────────────────────────────────── */
+/* Reached only from a global sheet — see the header note about the CDK
+   overlay living outside the opening component's encapsulation. */
+
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md, 8px) !important;
+  box-shadow: var(--shadow-dropdown, 0 12px 32px rgb(0 0 0 / 18%)) !important;
+  padding: 4px !important;
+  /* MDC sets a hard max-height inline for the "centered" positioning mode; the
+     app disables option centering, so this is the height that actually shows. */
+  max-height: 280px !important;
+}
+
+/* ── Options ────────────────────────────────────────────────────────── */
+
+.mat-mdc-option {
+  min-height: 38px !important;
+  border-radius: var(--radius-sm, 6px);
+  color: var(--text-default);
+  font-size: var(--text-sm, 0.875rem);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.mat-mdc-option .mdc-list-item__primary-text {
+  color: inherit;
+  font-size: inherit;
+  /* A long option must truncate rather than widen the panel past its trigger. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mat-mdc-option:hover:not(.mdc-list-item--disabled),
+.mat-mdc-option.mat-mdc-option-active:not(.mdc-list-item--disabled) {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.mat-mdc-option.mdc-list-item--selected:not(.mat-mdc-option-multiple) {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.mat-mdc-option.mdc-list-item--selected .mdc-list-item__primary-text {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.mat-mdc-option.mdc-list-item--disabled {
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+/* MDC paints selected single-select options via its own token; without this it
+   reverts to the stock Material purple on the next change-detection pass. */
+.mat-mdc-option.mdc-list-item--selected:not(.mat-mdc-option-multiple)
+  .mat-pseudo-checkbox-minimal {
+  display: none;
+}
+
+/* ── Checkboxes: multi-select, including indeterminate ──────────────── */
+/* mat-pseudo-checkbox supports 'unchecked' | 'checked' | 'indeterminate', which
+   is what lets a group header show "some of my children are selected" rather
+   than only on/off. */
+
+.mat-pseudo-checkbox {
+  border-radius: 5px !important;
+  border-color: var(--border-strong, var(--border-default)) !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.mat-pseudo-checkbox-checked,
+.mat-pseudo-checkbox-indeterminate {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.mat-pseudo-checkbox-checked::after,
+.mat-pseudo-checkbox-indeterminate::after {
+  color: #fff;
+  border-color: #fff !important;
+}
+
+/* ── Option groups ──────────────────────────────────────────────────── */
+/* A group LABEL is a <label>, not an option — it cannot be selected or
+   focused. That is exactly right for "sites group zones, only zones are
+   pickable"; a group whose header must itself be tickable needs the header
+   rendered as a real option instead. */
+
+.mat-mdc-optgroup-label {
+  color: var(--text-muted) !important;
+  font-size: var(--text-xs, 0.75rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  min-height: 30px !important;
+  opacity: 1 !important;
+}
+
+.mat-mdc-optgroup .mat-mdc-option {
+  padding-left: 24px;
+}
+
+/* ── Ripple ─────────────────────────────────────────────────────────── */
+/* Material's ink ripple reads as a different design language next to the rest
+   of the system, and it fights the hover tint above. */
+
+.mat-mdc-option .mat-ripple-element,
+.mat-mdc-select .mat-ripple-element {
+  display: none !important;
+}
+
+/* ── Scrollbar inside the panel ─────────────────────────────────────── */
+
+.mat-mdc-select-panel::-webkit-scrollbar,
+.mat-mdc-autocomplete-panel::-webkit-scrollbar { width: 8px; }
+
+.mat-mdc-select-panel::-webkit-scrollbar-thumb,
+.mat-mdc-autocomplete-panel::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-pill, 999px);
+}
+
+.mat-mdc-select-panel::-webkit-scrollbar-track,
+.mat-mdc-autocomplete-panel::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Reduced motion ─────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .mat-mdc-select-arrow,
+  .mat-mdc-option,
+  .mat-mdc-form-field .mdc-notched-outline__leading,
+  .mat-mdc-form-field .mdc-notched-outline__notch,
+  .mat-mdc-form-field .mdc-notched-outline__trailing {
+    transition: none !important;
+  }
 }
